@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Контактна інформація, графік роботи, локація та форма зворотного зв'язку SPORTZONE.">
+  <title>Контакти — SPORTZONE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">SPORTZONE <span class="brand-badge">PRO</span></a>
+      <nav aria-label="Головна навігація">
+        <ul class="nav-links">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contacts.html" class="active">Контакти</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" data-global-search>
+        <input type="search" value="" placeholder="Пошук товарів..." aria-label="Пошук товарів">
+      </form>
+      <div class="header-actions">
+        <a href="favorites.html" class="icon-btn" aria-label="Обране">
+          ♥ <span class="count-pill" data-fav-count>0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Кошик">
+          🛒 <span class="count-pill" data-cart-count>0</span>
+        </a>
+        <button type="button" id="burgerBtn" class="burger-btn" aria-label="Меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobile-nav">
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="favorites.html">Обране</a></li>
+        <li><a href="cart.html">Кошик</a></li>
+        <li><a href="about.html">Про нас</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title" style="margin-bottom:24px;">Контакти</h1>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:28px; align-items:start;">
+        <div class="panel-card" style="display:grid; gap:12px;">
+          <h2 style="margin:0; font-size:1.25rem;">Зв’яжіться з нами</h2>
+          <p style="margin:0;"><strong>Email:</strong> support@sportzone.ua</p>
+          <p style="margin:0;"><strong>Телефон:</strong> +38 (044) 555-01-90</p>
+          <p style="margin:0;"><strong>Графік роботи:</strong> Пн–Нд: 09:00–21:00</p>
+          <p style="margin:0;"><strong>Адреса шоуруму:</strong> м. Київ, вул. Спортивна, 14 (демо-локація)</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Instagram</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">YouTube</a>
+            <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Telegram</a>
+          </div>
+          <div style="margin-top:8px; border-radius:12px; overflow:hidden; border:1px solid var(--border-subtle);">
+            <iframe title="Карта локації SPORTZONE" src="https://www.openstreetmap.org/export/embed.html?bbox=30.515%2C50.435%2C30.535%2C50.445&layer=mapnik" style="width:100%; height:210px; border:0;"></iframe>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 style="margin:0 0 14px; font-size:1.25rem;">Форма зворотного зв’язку</h2>
+          <form id="contactForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="cName">Ваше ім’я</label>
+              <input id="cName" name="cName" type="text" class="form-control" placeholder="Введіть ім’я" required>
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email</label>
+              <input id="cEmail" name="cEmail" type="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Повідомлення</label>
+              <textarea id="cMessage" name="cMessage" rows="4" class="form-control" placeholder="Ваше запитання або коментар..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent">Надіслати повідомлення</button>
+          </form>
+          <div id="contactStatus"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:10px;">SPORTZONE <span class="brand-badge">PRO</span></div>
+          <p class="footer-muted">Сучасний інтернет-магазин спортивних товарів для тренувань, змагань і щоденної активності.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Навігація</h3>
+          <ul class="footer-list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+            <li><a href="checkout.html">Оформлення замовлення</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Кабінет покупця</h3>
+          <ul class="footer-list">
+            <li><a href="cart.html">Кошик</a></li>
+            <li><a href="favorites.html">Обране</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Контакти</h3>
+          <ul class="footer-list">
+            <li>support@sportzone.ua</li>
+            <li>+38 (044) 555-01-90</li>
+            <li>Пн–Нд: 09:00–21:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SPORTZONE. Усі права захищено.</span>
+        <span>Демонстраційний проєкт на HTML5, CSS3 та JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contacts.js"></script>
+</body>
+</html>

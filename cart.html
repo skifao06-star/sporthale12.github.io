@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Кошик покупок SPORTZONE з керуванням кількістю, промокодами та збереженням у LocalStorage.">
+  <title>Кошик — SPORTZONE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">SPORTZONE <span class="brand-badge">PRO</span></a>
+      <nav aria-label="Головна навігація">
+        <ul class="nav-links">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="catalog.html" class="active">Каталог</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" data-global-search>
+        <input type="search" value="" placeholder="Пошук товарів..." aria-label="Пошук товарів">
+      </form>
+      <div class="header-actions">
+        <a href="favorites.html" class="icon-btn" aria-label="Обране">
+          ♥ <span class="count-pill" data-fav-count>0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Кошик">
+          🛒 <span class="count-pill" data-cart-count>0</span>
+        </a>
+        <button type="button" id="burgerBtn" class="burger-btn" aria-label="Меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobile-nav">
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="favorites.html">Обране</a></li>
+        <li><a href="cart.html">Кошик</a></li>
+        <li><a href="about.html">Про нас</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title" style="margin-bottom:24px;">Кошик</h1>
+      <div id="cartView"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:10px;">SPORTZONE <span class="brand-badge">PRO</span></div>
+          <p class="footer-muted">Сучасний інтернет-магазин спортивних товарів для тренувань, змагань і щоденної активності.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Навігація</h3>
+          <ul class="footer-list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+            <li><a href="checkout.html">Оформлення замовлення</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Кабінет покупця</h3>
+          <ul class="footer-list">
+            <li><a href="cart.html">Кошик</a></li>
+            <li><a href="favorites.html">Обране</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Контакти</h3>
+          <ul class="footer-list">
+            <li>support@sportzone.ua</li>
+            <li>+38 (044) 555-01-90</li>
+            <li>Пн–Нд: 09:00–21:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SPORTZONE. Усі права захищено.</span>
+        <span>Демонстраційний проєкт на HTML5, CSS3 та JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function renderCartPage() {
+      const container = document.getElementById('cartView');
+      if (!container) return;
+      const cart = getCart();
+      const totals = getCartTotals();
+
+      if (!cart.length) {
+        container.innerHTML = `
+          <div class="panel-card" style="text-align:center; padding:48px 24px;">
+            <h2 style="margin:0 0 10px;">Ваш кошик порожній</h2>
+            <p class="section-subtitle" style="margin-bottom:20px;">Оберіть товари з каталогу, щоб сформувати замовлення.</p>
+            <a href="catalog.html" class="btn btn-accent">Перейти до каталогу</a>
+          </div>
+        `;
+        return;
+      }
+
+      const rowsHtml = cart.map((item, idx) => `
+        <div class="panel-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <img src="${item.image}" alt="${item.name}" style="width:84px; height:64px; object-fit:cover; border-radius:10px;" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';">
+            <div>
+              <a href="product.html?id=${encodeURIComponent(item.id)}"><strong style="font-size:1rem;">${item.name}</strong></a>
+              <div style="font-size:0.84rem; color:var(--ink-muted);">Розмір: ${item.size} • Ціна: ${formatPrice(item.price)}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button type="button" class="btn btn-outline btn-sm" data-qty-dec="${idx}">−</button>
+            <strong style="min-width:24px; text-align:center;">${item.qty}</strong>
+            <button type="button" class="btn btn-outline btn-sm" data-qty-inc="${idx}">+</button>
+            <strong style="min-width:100px; text-align:right;">${formatPrice(item.price * item.qty)}</strong>
+            <button type="button" class="btn btn-outline btn-sm" data-cart-remove="${idx}" aria-label="Видалити">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:28px; align-items:start;">
+          <div style="display:grid; gap:14px;">${rowsHtml}</div>
+          <div class="panel-card" style="display:grid; gap:14px;">
+            <h2 style="margin:0; font-size:1.25rem;">Підсумок замовлення</h2>
+            <form id="promoForm" style="display:flex; gap:8px;">
+              <input id="promoInput" type="text" class="form-control" value="${totals.promoCode}" placeholder="Промокод (SPORT10 / ZONE15)">
+              <button type="submit" class="btn btn-outline btn-sm">Застосувати</button>
+            </form>
+            <div style="display:flex; justify-content:space-between;"><span>Товари:</span><span>${formatPrice(totals.subtotal)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Знижка ${totals.promoCode ? `(${totals.promoCode})` : ''}:</span><span>-${formatPrice(totals.discountAmount)}</span></div>
+            <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800; border-top:1px solid var(--border-subtle); padding-top:12px;">
+              <span>Разом:</span><span>${formatPrice(totals.total)}</span>
+            </div>
+            <a href="checkout.html" class="btn btn-accent">Оформити замовлення</a>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('[data-qty-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateCartQty(Number(btn.getAttribute('data-qty-dec')), -1);
+          renderCartPage();
+        });
+      });
+      document.querySelectorAll('[data-qty-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateCartQty(Number(btn.getAttribute('data-qty-inc')), 1);
+          renderCartPage();
+        });
+      });
+      document.querySelectorAll('[data-cart-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          removeFromCart(Number(btn.getAttribute('data-cart-remove')));
+          renderCartPage();
+        });
+      });
+      const promoForm = document.getElementById('promoForm');
+      if (promoForm) {
+        promoForm.addEventListener('submit', e => {
+          e.preventDefault();
+          applyPromoCode(document.getElementById('promoInput').value);
+          renderCartPage();
+        });
+      }
+    }
+    document.addEventListener('DOMContentLoaded', renderCartPage);
+  </script>
+</body>
+</html>

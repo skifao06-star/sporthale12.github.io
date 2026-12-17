@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SPORTZONE — інтернет-магазин спортивного одягу, взуття, тренажерів та інвентарю.">
+  <title>SPORTZONE — Твій спорт. Твоя сила. Твій результат</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">SPORTZONE <span class="brand-badge">PRO</span></a>
+      <nav aria-label="Головна навігація">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Головна</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" data-global-search>
+        <input type="search" value="" placeholder="Пошук товарів..." aria-label="Пошук товарів">
+      </form>
+      <div class="header-actions">
+        <a href="favorites.html" class="icon-btn" aria-label="Обране">
+          ♥ <span class="count-pill" data-fav-count>0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Кошик">
+          🛒 <span class="count-pill" data-cart-count>0</span>
+        </a>
+        <button type="button" id="burgerBtn" class="burger-btn" aria-label="Меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobile-nav">
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="favorites.html">Обране</a></li>
+        <li><a href="cart.html">Кошик</a></li>
+        <li><a href="about.html">Про нас</a></li>
+        <li><a href="contacts.html">Контакти</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card hero-animate">
+          <span class="hero-tag">Новий сезон • Акції до -20%</span>
+          <h1 class="hero-title">Твій спорт. Твоя сила. Твій результат</h1>
+          <p class="hero-text">Професійне взуття, тренувальний одяг, обладнання для дому та залу з доставкою по всій Україні.</p>
+          <a href="catalog.html" class="btn btn-accent">Переглянути каталог</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Популярні категорії</h2>
+            <p class="section-subtitle">Оберіть напрям для тренувань або активного відпочинку</p>
+          </div>
+          <a href="catalog.html" class="btn btn-outline btn-sm">Усі товари</a>
+        </div>
+        <div id="homeCategories" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Популярні товари</h2>
+            <p class="section-subtitle">Вибір клієнтів SPORTZONE цього місяця</p>
+          </div>
+        </div>
+        <div id="popularProducts" class="grid-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Акційні пропозиції</h2>
+            <p class="section-subtitle">Вигідні ціни на хіти продажу</p>
+          </div>
+        </div>
+        <div id="saleProducts" class="grid-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="promo-banner reveal">
+          <div>
+            <h2 style="margin:0 0 6px; font-size:1.6rem;">Промокоди на перше замовлення: SPORT10 та ZONE15</h2>
+            <p style="margin:0; color:#D1D5DB;">Застосовуйте у кошику для миттєвої знижки до 15%.</p>
+          </div>
+          <a href="cart.html" class="btn btn-accent">Перейти до кошика</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom:24px;">Переваги SPORTZONE</h2>
+        <div class="grid-3">
+          <div class="panel-card reveal"><strong>Оригінальний асортимент</strong><p class="section-subtitle">Перевірені бренди та гарантія якості на обладнання.</p></div>
+          <div class="panel-card reveal"><strong>Швидка доставка</strong><p class="section-subtitle">Відправка щодня та зручні способи отримання замовлення.</p></div>
+          <div class="panel-card reveal"><strong>Експертна підтримка</strong><p class="section-subtitle">Допомога з підбором розміру, екіпірування та інвентарю.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom:24px;">Відгуки покупців</h2>
+        <div class="grid-3">
+          <blockquote class="panel-card reveal" style="margin:0;">«Замовляв кросівки Nike Air — сіли ідеально, доставили за два дні.» — <strong>Олег К.</strong></blockquote>
+          <blockquote class="panel-card reveal" style="margin:0;">«Розбірні гантелі на 10 кг зручні для занять удома, замки тримають міцно.» — <strong>Марина Д.</strong></blockquote>
+          <blockquote class="panel-card reveal" style="margin:0;">«Зручний каталог, швидко знайшла килимок для йоги та фітнес-резинки.» — <strong>Ірина С.</strong></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <div>
+            <h2 style="margin:0 0 6px;">Підписка на розсилку</h2>
+            <p class="section-subtitle" style="margin:0;">Новинки колекцій, спецпропозиції та поради для тренувань.</p>
+          </div>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" placeholder="Ваш email" aria-label="Ваш email" required>
+            <button type="submit" class="btn btn-dark">Підписатися</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:10px;">SPORTZONE <span class="brand-badge">PRO</span></div>
+          <p class="footer-muted">Сучасний інтернет-магазин спортивних товарів для тренувань, змагань і щоденної активності.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Навігація</h3>
+          <ul class="footer-list">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">Про нас</a></li>
+            <li><a href="contacts.html">Контакти</a></li>
+            <li><a href="checkout.html">Оформлення замовлення</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Кабінет покупця</h3>
+          <ul class="footer-list">
+            <li><a href="cart.html">Кошик</a></li>
+            <li><a href="favorites.html">Обране</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Контакти</h3>
+          <ul class="footer-list">
+            <li>support@sportzone.ua</li>
+            <li>+38 (044) 555-01-90</li>
+            <li>Пн–Нд: 09:00–21:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SPORTZONE. Усі права захищено.</span>
+        <span>Демонстраційний проєкт на HTML5, CSS3 та JavaScript.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const catEl = document.getElementById('homeCategories');
+      if (catEl) {
+        catEl.innerHTML = CATEGORIES.map(c => `
+          <a href="catalog.html?category=${encodeURIComponent(c)}" class="category-card reveal">
+            <span class="category-pill">Категорія</span>
+            <strong style="font-size:1.1rem;">${c}</strong>
+            <span style="font-size:0.86rem; color:var(--ink-muted);">Переглянути товари →</span>
+          </a>
+        `).join('');
+      }
+      const popEl = document.getElementById('popularProducts');
+      if (popEl) {
+        const popular = [...PRODUCTS].sort((a, b) => b.popularity - a.popularity).slice(0, 4);
+        popEl.innerHTML = popular.map(renderProductCard).join('');
+      }
+      const saleEl = document.getElementById('saleProducts');
+      if (saleEl) {
+        const sales = PRODUCTS.filter(p => p.isSale).slice(0, 4);
+        saleEl.innerHTML = sales.map(renderProductCard).join('');
+      }
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
